@@ -89,9 +89,16 @@ Não faz parte do escopo atual:
 | RN05 | O cliente pode selecionar apenas uma proposta para gerar o agendamento. |
 | RN06 | A seleção de uma proposta altera o estado da solicitação e cria um agendamento associado. |
 | RN07 | Solicitações e agendamentos devem manter histórico de mudanças de status. |
-| RN08 | O cancelamento deve registrar motivo ou justificativa quando aplicável. |
+| RN08 | O cancelamento de solicitação ou agendamento exige motivo, identificação do participante e registro no histórico. |
 | RN09 | A avaliação só pode ser registrada após a conclusão do atendimento. |
 | RN10 | O sistema deve enviar notificações nos principais eventos do fluxo, como criação de solicitação, envio de proposta, seleção, cancelamento e conclusão. |
+| RN11 | A seleção de uma proposta válida confirma automaticamente o agendamento. O prestador já informou data e horário na proposta e recebe a confirmação. |
+| RN12 | Uma solicitação em rascunho é privada do cliente até ser publicada. Somente a publicação a torna disponível aos prestadores. |
+| RN13 | O prestador pode retirar uma proposta enviada antes da seleção. Uma proposta com prazo informado expira ao atingir esse prazo e não pode ser selecionada. |
+| RN14 | A seleção valida a proposta e a solicitação em uma única operação, permitindo no máximo um agendamento por solicitação. As demais propostas enviadas são recusadas. |
+| RN15 | O cliente pode cancelar sua solicitação em ABERTA ou COM_PROPOSTAS. O cliente ou o prestador participante pode cancelar o agendamento em CONFIRMADO ou EM_ATENDIMENTO, com motivo. A solicitação vinculada fica CANCELADA e não é reaberta. |
+| RN16 | O prestador responsável pode iniciar o atendimento e concluí-lo. Se registrar a ausência do cliente após o horário agendado, o agendamento fica NAO_COMPARECEU e a solicitação fica CANCELADA com o motivo registrado. |
+| RN17 | Somente o cliente da contratação pode registrar uma avaliação por agendamento CONCLUIDO. A nota vai de 1 a 5 e o comentário é opcional. A avaliação é facultativa e não se aplica a cancelamentos ou ausências. |
 
 ## 7. Requisitos Funcionais
 
@@ -112,6 +119,9 @@ Não faz parte do escopo atual:
 | RF13 | O sistema deve registrar histórico de mudanças de status. |
 | RF14 | O sistema deve permitir envio de notificações relacionadas aos principais eventos. |
 | RF15 | O sistema deve permitir que administradores acompanhem usuários, categorias, solicitações e prestadores. |
+| RF16 | O sistema deve permitir que o cliente salve um rascunho privado e o publique quando os dados obrigatórios estiverem preenchidos. |
+| RF17 | O sistema deve permitir que o prestador responsável registre o início do atendimento ou a ausência do cliente após o horário agendado. |
+| RF18 | O sistema deve permitir a retirada de propostas enviadas pelo autor e reconhecer a expiração das propostas com prazo. |
 
 ## 8. Requisitos Não Funcionais
 
@@ -128,11 +138,17 @@ Não faz parte do escopo atual:
 | RNF09 | O sistema deve utilizar nomenclatura consistente entre documentação, diagramas, entidades e modelo de dados. |
 | RNF10 | O sistema deve favorecer testabilidade das regras de negócio por meio do isolamento do domínio. |
 
-## 9. Estados Relevantes do Domínio
+## 9. Estados relevantes do domínio
 
-| Elemento | Estados principais |
+| Elemento | Estados do modelo |
 |---|---|
-| SolicitacaoServico | ABERTA, COM_PROPOSTAS, AGENDADA, CANCELADA, ENCERRADA |
-| Proposta | ENVIADA, SELECIONADA, RECUSADA, EXPIRADA |
-| Agendamento | CONFIRMADO, EM_ATENDIMENTO, CONCLUIDO, CANCELADO |
+| SolicitacaoServico | RASCUNHO, ABERTA, COM_PROPOSTAS, AGENDADA, CANCELADA, ENCERRADA |
+| Proposta | ENVIADA, SELECIONADA, RECUSADA, CANCELADA, EXPIRADA |
+| Agendamento | CRIADO, CONFIRMADO, EM_ATENDIMENTO, CONCLUIDO, CANCELADO, NAO_COMPARECEU |
 | Notificacao | PENDENTE, ENVIADA, FALHA |
+
+RASCUNHO é opcional e pode ser publicado pelo cliente. CRIADO é uma etapa transitória da seleção, que termina com CONFIRMADO na mesma operação. COM_PROPOSTAS indica que a solicitação já recebeu propostas, mesmo que todas tenham sido retiradas ou expirado. Novas propostas continuam permitidas.
+
+O prestador registra o início para passar de CONFIRMADO a EM_ATENDIMENTO. Se concluir diretamente um agendamento confirmado, o início é registrado na mesma operação. A ausência é registrada pelo prestador após o horário previsto, com justificativa. A solicitação termina CANCELADA nesse caso. Um novo atendimento exige uma nova solicitação.
+
+O Nubo é um modelo acadêmico fictício. As regras descrevem o comportamento proposto e ainda não foram verificadas em uma plataforma executável.

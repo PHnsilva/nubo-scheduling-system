@@ -63,8 +63,8 @@ O modelo de casos de uso está representado em `codigos/diagrama-de-caso-de-uso.
 | US06 | Como prestador, quero visualizar solicitações compatíveis com minhas categorias e região de atendimento. |
 | US07 | Como prestador, quero enviar uma proposta com preço, data, horário e observações. |
 | US08 | Como cliente, quero comparar propostas recebidas e escolher uma delas para confirmar o agendamento. |
-| US09 | Como prestador, quero aceitar a confirmação do cliente e assumir o atendimento. |
-| US10 | Como cliente ou prestador, quero cancelar um agendamento justificando o motivo. |
+| US09 | Como prestador, quero receber a confirmação da proposta escolhida para acompanhar o atendimento. |
+| US10 | Como cliente ou prestador participante, quero cancelar um agendamento com motivo. Como cliente, também quero cancelar uma solicitação ainda não agendada. |
 | US11 | Como prestador, quero concluir um atendimento para registrar o fim do serviço. |
 | US12 | Como cliente, quero avaliar o prestador após a conclusão do serviço. |
 | US13 | Como administrador, quero gerenciar categorias de serviço para manter o catálogo da plataforma. |
@@ -83,8 +83,8 @@ O modelo de casos de uso está representado em `codigos/diagrama-de-caso-de-uso.
 | UC06 | Consultar solicitações disponíveis | Prestador | US06 |
 | UC07 | Enviar proposta | Prestador | US07 |
 | UC08 | Selecionar proposta | Cliente | US08 |
-| UC09 | Confirmar agendamento | Cliente / Prestador | US09 |
-| UC10 | Cancelar agendamento | Cliente / Prestador | US10 |
+| UC09 | Confirmar agendamento automaticamente na seleção | Cliente, com notificação ao prestador | US09 |
+| UC10 | Cancelar agendamento ou solicitação | Cliente / Prestador | US10 |
 | UC11 | Concluir atendimento | Prestador | US11 |
 | UC12 | Avaliar atendimento | Cliente | US12 |
 | UC13 | Gerenciar categorias | Administrador | US13 |
@@ -105,67 +105,97 @@ Foram modelados seis Diagramas de Sequência do Sistema, representando o Nubo co
 | Diagrama UML de Sequência - UC11 Concluir Atendimento | UC11 | `codigos/diagrama-de-sequencia-sistema-concluir-atendimento.puml` | `imagens/diagrama-de-sequencia-sistema-concluir-atendimento.png` |
 | Diagrama UML de Sequência - Fluxo Completo de Contratação de Serviço | UC04, UC07, UC08, UC09, UC11, UC12, UC16 | `codigos/diagrama-de-sequencia-sistema-fluxo-completo-contratacao.puml` | `imagens/diagrama-de-sequencia-sistema-fluxo-completo-contratacao.png` |
 
-Os contratos também são mantidos como arquivo de apoio em `docs/contratos-operacao.md`. O conteúdo consolidado dos contratos é apresentado a seguir para atender à estrutura do documento de projeto.
+Os contratos abaixo também estão disponíveis em [Contratos de operação](contratos-operacao.md). A confirmação ocorre automaticamente na seleção, sem uma segunda aceitação do prestador.
+
+Os contratos descrevem as pré-condições, os resultados e os efeitos do modelo acadêmico. Os identificadores de casos de uso e histórias estão em [Documentação de projeto](documentacao-projeto.md).
 
 #### CO01 - solicitarServico(dadosSolicitacao)
 
 | Campo | Descrição |
-|---|---|
-| Operação | `solicitarServico(dadosSolicitacao)` |
-| Referências cruzadas | UC04, US04 |
-| Ator principal | Cliente |
-| Pré-condições | Cliente autenticado; categoria ativa; endereço informado; data preferencial futura. |
-| Pós-condições | Solicitação criada com status `ABERTA`; endereço associado; histórico inicial registrado; notificação emitida para prestadores compatíveis. |
+| --- | --- |
+| Referências | UC04, US04 |
+| Ator | Cliente |
+| Pré-condições | Cliente autenticado, categoria ativa, endereço e descrição informados, data preferencial futura. |
+| Pós-condições | Solicitação ABERTA, histórico inicial registrado e prestadores compatíveis notificados. |
 
-Efeitos: criar `SolicitacaoServico`, associar `Cliente`, `CategoriaServico` e `Endereco`, definir status `ABERTA`, registrar `HistoricoStatus` e disparar notificação.
+Criar a solicitação ou publicar o rascunho privado do cliente. Associar categoria e endereço, registrar a transição e emitir a notificação.
 
 #### CO02 - enviarProposta(dadosProposta)
 
 | Campo | Descrição |
-|---|---|
-| Operação | `enviarProposta(dadosProposta)` |
-| Referências cruzadas | UC07, US07 |
-| Ator principal | Prestador |
-| Pré-condições | Prestador autenticado; prestador ativo; solicitação em `ABERTA` ou `COM_PROPOSTAS`; categoria da solicitação vinculada ao prestador. |
-| Pós-condições | Proposta criada com status `ENVIADA`; solicitação alterada para `COM_PROPOSTAS`; cliente notificado. |
+| --- | --- |
+| Referências | UC07, US07 |
+| Ator | Prestador |
+| Pré-condições | Prestador ativo e autenticado, categoria compatível, solicitação ABERTA ou COM_PROPOSTAS. Data e horário futuros e valor informado. |
+| Pós-condições | Proposta ENVIADA, solicitação COM_PROPOSTAS, histórico registrado e cliente notificado. |
 
-Efeitos: validar compatibilidade entre prestador e categoria, criar `Proposta`, associar proposta à solicitação, atualizar status da solicitação, registrar histórico e notificar o cliente.
+Validar a compatibilidade, criar a proposta e associá-la à solicitação. O prestador pode retirá-la antes da seleção. Se houver prazo de validade, a proposta expira ao atingir esse prazo.
 
 #### CO03 - selecionarProposta(idSolicitacao, idProposta)
 
 | Campo | Descrição |
-|---|---|
-| Operação | `selecionarProposta(idSolicitacao, idProposta)` |
-| Referências cruzadas | UC08, UC09, US08, US09 |
-| Ator principal | Cliente |
-| Pré-condições | Cliente autenticado; solicitação pertence ao cliente; proposta enviada está ativa; solicitação ainda não está agendada. |
-| Pós-condições | Proposta selecionada; demais propostas recusadas; agendamento criado com status `CONFIRMADO`; solicitação alterada para `AGENDADA`; prestador e cliente notificados. |
+| --- | --- |
+| Referências | UC08, UC09, US08, US09 |
+| Ator | Cliente |
+| Pré-condições | Cliente autenticado e dono da solicitação COM_PROPOSTAS. A proposta pertence à solicitação, está ENVIADA e não expirou. |
+| Pós-condições | Proposta SELECIONADA, demais propostas enviadas RECUSADAS, agendamento CONFIRMADO e solicitação AGENDADA. |
 
-Efeitos: validar propriedade da solicitação, validar disponibilidade da proposta, marcar proposta como `SELECIONADA`, recusar propostas concorrentes, criar `Agendamento`, atualizar `SolicitacaoServico` para `AGENDADA`, registrar histórico e disparar notificações.
+Validar os dados e criar no máximo um agendamento para a solicitação na mesma operação. CRIADO é transitório. Registrar o histórico e notificar cliente e prestador. O prestador já ofereceu o horário e não precisa aceitar novamente.
 
 #### CO04 - cancelarAgendamento(idAgendamento, motivo)
 
 | Campo | Descrição |
-|---|---|
-| Operação | `cancelarAgendamento(idAgendamento, motivo)` |
-| Referências cruzadas | UC10, US10 |
-| Ator principal | Cliente ou Prestador |
-| Pré-condições | Usuário autenticado; usuário participa do agendamento; agendamento não está concluído. |
-| Pós-condições | Agendamento alterado para `CANCELADO`; motivo registrado; histórico atualizado; partes notificadas. |
+| --- | --- |
+| Referências | UC10, US10 |
+| Ator | Cliente ou prestador participante |
+| Pré-condições | Participante autenticado, agendamento CONFIRMADO ou EM_ATENDIMENTO e motivo informado. |
+| Pós-condições | Agendamento CANCELADO, solicitação CANCELADA, motivo e histórico registrados. |
 
-Efeitos: validar participação do usuário no agendamento, validar cancelamento permitido, alterar status, registrar motivo e histórico, atualizar solicitação relacionada quando necessário e disparar notificação.
+Validar a participação e o estado, registrar o motivo e notificar a outra parte. A solicitação não é reaberta.
 
 #### CO05 - concluirAtendimento(idAgendamento)
 
 | Campo | Descrição |
-|---|---|
-| Operação | `concluirAtendimento(idAgendamento)` |
-| Referências cruzadas | UC11, US11 |
-| Ator principal | Prestador |
-| Pré-condições | Prestador autenticado; prestador é responsável pelo agendamento; agendamento está `CONFIRMADO` ou `EM_ATENDIMENTO`. |
-| Pós-condições | Agendamento alterado para `CONCLUIDO`; solicitação encerrada; cliente liberado para avaliar. |
+| --- | --- |
+| Referências | UC11, US11 |
+| Ator | Prestador responsável |
+| Pré-condições | Prestador autenticado, agendamento CONFIRMADO ou EM_ATENDIMENTO. |
+| Pós-condições | Agendamento CONCLUIDO, solicitação ENCERRADA, histórico registrado e avaliação liberada. |
 
-Efeitos: validar responsabilidade do prestador, alterar status para `CONCLUIDO`, atualizar solicitação para `ENCERRADA`, registrar histórico e enviar notificação ao cliente solicitando avaliação.
+Validar a responsabilidade do prestador. Se o início ainda não estiver registrado, registrar a passagem por EM_ATENDIMENTO antes de concluir. Notificar o cliente.
+
+#### CO06 - cancelarSolicitacao(idSolicitacao, motivo)
+
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC10, US10 |
+| Ator | Cliente |
+| Pré-condições | Cliente autenticado e dono da solicitação ABERTA ou COM_PROPOSTAS. Motivo informado. |
+| Pós-condições | Solicitação CANCELADA, propostas ainda enviadas CANCELADAS e histórico registrado. |
+
+Validar a propriedade e o estado, registrar motivo e transição e notificar os prestadores envolvidos.
+
+#### CO07 - avaliarAtendimento(idAgendamento, nota, comentario)
+
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC12, US12 |
+| Ator | Cliente |
+| Pré-condições | Cliente autenticado e participante do agendamento CONCLUIDO, ainda sem avaliação. Nota inteira de 1 a 5. |
+| Pós-condições | Uma avaliação vinculada ao agendamento e ao cliente. O comentário é opcional. |
+
+Validar propriedade, estado, nota e ausência de avaliação anterior. Registrar a avaliação sem alterar o estado do agendamento.
+
+#### CO08 - registrarAusencia(idAgendamento, motivo)
+
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC11, RF17 |
+| Ator | Prestador responsável |
+| Pré-condições | Prestador autenticado, agendamento CONFIRMADO, horário previsto atingido e motivo informado. |
+| Pós-condições | Agendamento NAO_COMPARECEU, solicitação CANCELADA e histórico registrado. |
+
+Validar o participante e o horário, registrar o motivo e a transição e notificar o cliente. O modelo acadêmico não inclui contestação automática.
 
 ## 3. Modelos de Projeto
 

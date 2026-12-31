@@ -14,4 +14,8 @@
 
 ## Próxima revisão
 
-Resolver as decisões de domínio em [rastreabilidade](rastreabilidade.md) antes de alterar os diagramas correspondentes. Os PDFs representam a entrega anterior e devem ser exportados novamente apenas quando houver uma nova entrega formal.
+As decisões de domínio estão registradas em [rastreabilidade](rastreabilidade.md) e na [especificação](especificacao-requisitos.md). A revisão visual dos pontos indicados na rastreabilidade depende de uma ferramenta com suporte às notações necessárias. Os PDFs representam a entrega anterior e devem ser exportados novamente quando houver uma nova entrega formal.
+
+## Referência desta revisão
+
+O [Triangulum na revisão consultada](https://github.com/PHnsilva/Triangulum/tree/42a9c8d7d11754849c920fd345a48081895795e5) orientou a delimitação de escopo, os casos de uso, a rastreabilidade e a escolha de diagramas. A proposta preserva o caráter acadêmico e documental do Nubo.

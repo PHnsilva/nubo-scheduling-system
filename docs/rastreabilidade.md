@@ -10,18 +10,25 @@ A [especificação de requisitos](especificacao-requisitos.md) é a referência 
 | RF06: enviar proposta | UC07 / US07 | RN03, RN04, RN07, RN10; CO02 |
 | RF07: visualizar propostas recebidas | UC08 / US08 | RN04; comparação integra a seleção, sem contrato próprio |
 | RF08–RF09: selecionar proposta e gerar agendamento | UC08–UC09 / US08–US09 | RN05, RN06, RN07, RN10; CO03 |
-| RF10: cancelar solicitação ou agendamento | UC10 / US10 | RN08; CO04 cobre o agendamento. Cancelamento de solicitação requer detalhamento. |
+| RF10: cancelar solicitação ou agendamento | UC10 / US10 | RN08, RN15; CO04 e CO06. |
 | RF11: concluir atendimento | UC11 / US11 | RN07, RN09, RN10; CO05 |
-| RF12: avaliar atendimento concluído | UC12 / US12 | RN09; caso de uso e modelo de dados, sem contrato específico |
+| RF12: avaliar atendimento concluído | UC12 / US12 | RN09, RN17; CO07 |
 | RF13–RF14: histórico e notificações | UC16 e fluxos de UC04, UC07, UC08, UC10, UC11 | RN07, RN10; efeitos de CO01–CO05 |
 | RF15: acompanhamento administrativo | UC13–UC15 / US13–US15 | Casos de uso; RNF08 exige controle de perfil |
 | Sem RF próprio: consultar solicitações próprias | UC05 / US05 | A consulta aparece na documentação de projeto; avaliar se merece um RF específico. |
+| RF16: rascunho privado e publicação | UC04 / US04 | RN12; estado RASCUNHO no diagrama de solicitação. |
+| RF17: início e ausência | UC11 / US11 | RN16; CO05 e CO08. |
+| RF18: retirada e expiração de proposta | UC07 / US07 | RN13; diagrama de estados de proposta. |
 
-## Decisões ainda abertas
+## Decisões de domínio
 
-- **Confirmação:** UC09 atribui a confirmação a cliente/prestador; CO03 já cria o agendamento como `CONFIRMADO`. Definir se a seleção confirma automaticamente ou se existe uma ação posterior do prestador.
-- **Estados:** o diagrama de solicitação inclui `RASCUNHO` e o de agendamento inclui `CRIADO` e `NAO_COMPARECEU`; a lista de estados relevantes da especificação não os inclui. Confirmar se são estados do escopo.
-- **Cancelamento e avaliação:** CO04 cobre o agendamento; definir o efeito sobre a solicitação e se a avaliação terá contrato próprio.
-- **Identificadores visuais:** a fonte da sequência de sistema de seleção usa UC07 no título, enquanto a tabela de casos de uso identifica seleção como UC08. Alinhar fonte e PNG após a decisão de confirmação.
+- **Confirmação:** a seleção confirma automaticamente o agendamento. O prestador recebe a notificação e acompanha a execução. UC09 representa essa confirmação dentro de UC08.
+- **Estados:** RASCUNHO é privado até a publicação. CRIADO é transitório na seleção. NAO_COMPARECEU encerra o agendamento e cancela a solicitação. A especificação descreve também retirada e expiração de propostas.
+- **Cancelamento:** CO04 cobre o agendamento e CO06 a solicitação antes da seleção. O motivo é obrigatório, o histórico é preservado e a outra parte é notificada. A solicitação cancelada não é reaberta.
+- **Avaliação:** CO07 permite uma nota de 1 a 5 por atendimento concluído, com comentário opcional. Cancelamentos e ausências não podem ser avaliados.
 
-Os vínculos acima descrevem o modelo. A implementação da plataforma e a verificação de suas regras em execução continuam fora desta entrega.
+## Revisão visual pendente
+
+A sequência de seleção ainda traz UC07 no título, embora a tabela identifique a seleção como UC08. O diagrama de casos de uso associa UC09 ao prestador e o rótulo pode sugerir uma segunda confirmação. O diagrama de estados da solicitação não mostra o efeito de NAO_COMPARECEU. As regras acima orientam a leitura até a revisão das fontes e imagens. O Nodiagranm instalado não oferece notação UML de estados ou sequência. A atualização dessas imagens depende de orientação explícita sobre o renderizador alternativo.
+
+Os vínculos descrevem o modelo acadêmico. A plataforma e a verificação de suas regras em execução continuam fora desta entrega.

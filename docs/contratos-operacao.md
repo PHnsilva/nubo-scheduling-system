@@ -1,106 +1,91 @@
-# Nubo - Contratos de Operacao
+# Nubo — Contratos de operação
 
-Os contratos abaixo complementam os Diagramas de Sequencia do Sistema e registram pre-condicoes, pos-condicoes e efeitos das operacoes de dominio modeladas.
+Os contratos descrevem as pré-condições, os resultados e os efeitos do modelo acadêmico. Os identificadores de casos de uso e histórias estão em [Documentação de projeto](documentacao-projeto.md).
 
 ## CO01 - solicitarServico(dadosSolicitacao)
 
-| Campo | Descricao |
-|---|---|
-| Operacao | `solicitarServico(dadosSolicitacao)` |
-| Referencias cruzadas | UC04, US04 |
-| Ator principal | Cliente |
-| Pre-condicoes | Cliente autenticado; categoria ativa; endereco informado; data preferencial futura. |
-| Pos-condicoes | Solicitacao criada com status `ABERTA`; endereco associado; historico inicial registrado; notificacao emitida para prestadores compativeis. |
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC04, US04 |
+| Ator | Cliente |
+| Pré-condições | Cliente autenticado, categoria ativa, endereço e descrição informados, data preferencial futura. |
+| Pós-condições | Solicitação ABERTA, histórico inicial registrado e prestadores compatíveis notificados. |
 
-### Efeitos
-
-1. Criar instancia de `SolicitacaoServico`.
-2. Associar `Cliente`, `CategoriaServico` e `Endereco`.
-3. Definir status inicial como `ABERTA`.
-4. Registrar `HistoricoStatus`.
-5. Disparar evento de notificacao.
-
----
+Criar a solicitação ou publicar o rascunho privado do cliente. Associar categoria e endereço, registrar a transição e emitir a notificação.
 
 ## CO02 - enviarProposta(dadosProposta)
 
-| Campo | Descricao |
-|---|---|
-| Operacao | `enviarProposta(dadosProposta)` |
-| Referencias cruzadas | UC07, US07 |
-| Ator principal | Prestador |
-| Pre-condicoes | Prestador autenticado; prestador ativo; solicitacao em `ABERTA` ou `COM_PROPOSTAS`; categoria da solicitacao vinculada ao prestador. |
-| Pos-condicoes | Proposta criada com status `ENVIADA`; solicitacao alterada para `COM_PROPOSTAS`; cliente notificado. |
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC07, US07 |
+| Ator | Prestador |
+| Pré-condições | Prestador ativo e autenticado, categoria compatível, solicitação ABERTA ou COM_PROPOSTAS. Data e horário futuros e valor informado. |
+| Pós-condições | Proposta ENVIADA, solicitação COM_PROPOSTAS, histórico registrado e cliente notificado. |
 
-### Efeitos
-
-1. Validar compatibilidade entre prestador e categoria.
-2. Criar instancia de `Proposta`.
-3. Associar proposta a solicitacao.
-4. Atualizar status da solicitacao para `COM_PROPOSTAS`.
-5. Registrar historico.
-6. Disparar notificacao ao cliente.
-
----
+Validar a compatibilidade, criar a proposta e associá-la à solicitação. O prestador pode retirá-la antes da seleção. Se houver prazo de validade, a proposta expira ao atingir esse prazo.
 
 ## CO03 - selecionarProposta(idSolicitacao, idProposta)
 
-| Campo | Descricao |
-|---|---|
-| Operacao | `selecionarProposta(idSolicitacao, idProposta)` |
-| Referencias cruzadas | UC08, UC09, US08, US09 |
-| Ator principal | Cliente |
-| Pre-condicoes | Cliente autenticado; solicitacao pertence ao cliente; proposta enviada esta ativa; solicitacao ainda nao esta agendada. |
-| Pos-condicoes | Proposta selecionada; demais propostas recusadas; agendamento criado com status `CONFIRMADO`; solicitacao alterada para `AGENDADA`; prestador e cliente notificados. |
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC08, UC09, US08, US09 |
+| Ator | Cliente |
+| Pré-condições | Cliente autenticado e dono da solicitação COM_PROPOSTAS. A proposta pertence à solicitação, está ENVIADA e não expirou. |
+| Pós-condições | Proposta SELECIONADA, demais propostas enviadas RECUSADAS, agendamento CONFIRMADO e solicitação AGENDADA. |
 
-### Efeitos
-
-1. Validar propriedade da solicitacao.
-2. Validar disponibilidade da proposta.
-3. Marcar proposta como `SELECIONADA`.
-4. Marcar propostas concorrentes como `RECUSADA`.
-5. Criar `Agendamento`.
-6. Atualizar `SolicitacaoServico` para `AGENDADA`.
-7. Registrar historico.
-8. Disparar notificacoes.
-
----
+Validar os dados e criar no máximo um agendamento para a solicitação na mesma operação. CRIADO é transitório. Registrar o histórico e notificar cliente e prestador. O prestador já ofereceu o horário e não precisa aceitar novamente.
 
 ## CO04 - cancelarAgendamento(idAgendamento, motivo)
 
-| Campo | Descricao |
-|---|---|
-| Operacao | `cancelarAgendamento(idAgendamento, motivo)` |
-| Referencias cruzadas | UC10, US10 |
-| Ator principal | Cliente ou Prestador |
-| Pre-condicoes | Usuario autenticado; usuario participa do agendamento; agendamento nao esta concluido. |
-| Pos-condicoes | Agendamento alterado para `CANCELADO`; motivo registrado; historico atualizado; partes notificadas. |
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC10, US10 |
+| Ator | Cliente ou prestador participante |
+| Pré-condições | Participante autenticado, agendamento CONFIRMADO ou EM_ATENDIMENTO e motivo informado. |
+| Pós-condições | Agendamento CANCELADO, solicitação CANCELADA, motivo e histórico registrados. |
 
-### Efeitos
-
-1. Validar participacao do usuario no agendamento.
-2. Validar que o agendamento ainda pode ser cancelado.
-3. Alterar status para `CANCELADO`.
-4. Registrar motivo e historico.
-5. Atualizar solicitacao relacionada quando necessario.
-6. Disparar notificacao.
-
----
+Validar a participação e o estado, registrar o motivo e notificar a outra parte. A solicitação não é reaberta.
 
 ## CO05 - concluirAtendimento(idAgendamento)
 
-| Campo | Descricao |
-|---|---|
-| Operacao | `concluirAtendimento(idAgendamento)` |
-| Referencias cruzadas | UC11, US11 |
-| Ator principal | Prestador |
-| Pre-condicoes | Prestador autenticado; prestador e responsavel pelo agendamento; agendamento esta `CONFIRMADO` ou `EM_ATENDIMENTO`. |
-| Pos-condicoes | Agendamento alterado para `CONCLUIDO`; solicitacao encerrada; cliente liberado para avaliar. |
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC11, US11 |
+| Ator | Prestador responsável |
+| Pré-condições | Prestador autenticado, agendamento CONFIRMADO ou EM_ATENDIMENTO. |
+| Pós-condições | Agendamento CONCLUIDO, solicitação ENCERRADA, histórico registrado e avaliação liberada. |
 
-### Efeitos
+Validar a responsabilidade do prestador. Se o início ainda não estiver registrado, registrar a passagem por EM_ATENDIMENTO antes de concluir. Notificar o cliente.
 
-1. Validar responsabilidade do prestador.
-2. Alterar status para `CONCLUIDO`.
-3. Atualizar solicitacao para `ENCERRADA`.
-4. Registrar historico.
-5. Enviar notificacao ao cliente solicitando avaliacao.
+## CO06 - cancelarSolicitacao(idSolicitacao, motivo)
+
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC10, US10 |
+| Ator | Cliente |
+| Pré-condições | Cliente autenticado e dono da solicitação ABERTA ou COM_PROPOSTAS. Motivo informado. |
+| Pós-condições | Solicitação CANCELADA, propostas ainda enviadas CANCELADAS e histórico registrado. |
+
+Validar a propriedade e o estado, registrar motivo e transição e notificar os prestadores envolvidos.
+
+## CO07 - avaliarAtendimento(idAgendamento, nota, comentario)
+
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC12, US12 |
+| Ator | Cliente |
+| Pré-condições | Cliente autenticado e participante do agendamento CONCLUIDO, ainda sem avaliação. Nota inteira de 1 a 5. |
+| Pós-condições | Uma avaliação vinculada ao agendamento e ao cliente. O comentário é opcional. |
+
+Validar propriedade, estado, nota e ausência de avaliação anterior. Registrar a avaliação sem alterar o estado do agendamento.
+
+## CO08 - registrarAusencia(idAgendamento, motivo)
+
+| Campo | Descrição |
+| --- | --- |
+| Referências | UC11, RF17 |
+| Ator | Prestador responsável |
+| Pré-condições | Prestador autenticado, agendamento CONFIRMADO, horário previsto atingido e motivo informado. |
+| Pós-condições | Agendamento NAO_COMPARECEU, solicitação CANCELADA e histórico registrado. |
+
+Validar o participante e o horário, registrar o motivo e a transição e notificar o cliente. O modelo acadêmico não inclui contestação automática.
