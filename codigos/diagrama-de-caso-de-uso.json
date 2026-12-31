@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "diagram": "usecase",
+  "title": "Nubo · casos de uso",
+  "system": "Plataforma de serviços locais",
+  "summary": "A seleção confirma o agendamento automaticamente. O cliente pode cancelar solicitações abertas e avaliar atendimentos concluídos.",
+  "actors": [
+    {
+      "id": "visitante",
+      "name": "Visitante"
+    },
+    {
+      "id": "cliente",
+      "name": "Cliente"
+    },
+    {
+      "id": "prestador",
+      "name": "Prestador"
+    },
+    {
+      "id": "admin",
+      "name": "Administrador"
+    },
+    {
+      "id": "notificacao",
+      "name": "Serviço de notificação"
+    }
+  ],
+  "useCases": [
+    {
+      "id": "uc01",
+      "name": "UC01 · Cadastrar cliente"
+    },
+    {
+      "id": "uc02",
+      "name": "UC02 · Cadastrar prestador"
+    },
+    {
+      "id": "uc03",
+      "name": "UC03 · Autenticar usuário"
+    },
+    {
+      "id": "uc04",
+      "name": "UC04 · Solicitar serviço"
+    },
+    {
+      "id": "uc05",
+      "name": "UC05 · Consultar solicitações próprias"
+    },
+    {
+      "id": "uc06",
+      "name": "UC06 · Consultar solicitações disponíveis"
+    },
+    {
+      "id": "uc07",
+      "name": "UC07 · Enviar proposta"
+    },
+    {
+      "id": "uc08",
+      "name": "UC08 · Selecionar proposta"
+    },
+    {
+      "id": "uc09",
+      "name": "UC09 · Confirmar agendamento automaticamente"
+    },
+    {
+      "id": "uc10",
+      "name": "UC10 · Cancelar agendamento"
+    },
+    {
+      "id": "uc11",
+      "name": "UC11 · Concluir atendimento"
+    },
+    {
+      "id": "uc12",
+      "name": "UC12 · Avaliar atendimento"
+    },
+    {
+      "id": "uc13",
+      "name": "UC13 · Gerenciar categorias"
+    },
+    {
+      "id": "uc14",
+      "name": "UC14 · Gerenciar usuários"
+    },
+    {
+      "id": "uc15",
+      "name": "UC15 · Consultar relatórios"
+    },
+    {
+      "id": "uc16",
+      "name": "UC16 · Enviar notificação"
+    },
+    {
+      "id": "uc17",
+      "name": "UC17 · Cancelar solicitação"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "association",
+      "from": "visitante",
+      "to": "uc01"
+    },
+    {
+      "type": "association",
+      "from": "visitante",
+      "to": "uc02"
+    },
+    {
+      "type": "association",
+      "from": "visitante",
+      "to": "uc03"
+    },
+    {
+      "type": "association",
+      "from": "cliente",
+      "to": "uc04"
+    },
+    {
+      "type": "association",
+      "from": "cliente",
+      "to": "uc05"
+    },
+    {
+      "type": "association",
+      "from": "cliente",
+      "to": "uc08"
+    },
+    {
+      "type": "association",
+      "from": "cliente",
+      "to": "uc10"
+    },
+    {
+      "type": "association",
+      "from": "cliente",
+      "to": "uc12"
+    },
+    {
+      "type": "association",
+      "from": "cliente",
+      "to": "uc17"
+    },
+    {
+      "type": "association",
+      "from": "prestador",
+      "to": "uc06"
+    },
+    {
+      "type": "association",
+      "from": "prestador",
+      "to": "uc07"
+    },
+    {
+      "type": "association",
+      "from": "prestador",
+      "to": "uc10"
+    },
+    {
+      "type": "association",
+      "from": "prestador",
+      "to": "uc11"
+    },
+    {
+      "type": "association",
+      "from": "admin",
+      "to": "uc13"
+    },
+    {
+      "type": "association",
+      "from": "admin",
+      "to": "uc14"
+    },
+    {
+      "type": "association",
+      "from": "admin",
+      "to": "uc15"
+    },
+    {
+      "type": "association",
+      "from": "notificacao",
+      "to": "uc16"
+    },
+    {
+      "type": "include",
+      "from": "uc04",
+      "to": "uc16"
+    },
+    {
+      "type": "include",
+      "from": "uc07",
+      "to": "uc16"
+    },
+    {
+      "type": "include",
+      "from": "uc08",
+      "to": "uc09"
+    },
+    {
+      "type": "include",
+      "from": "uc09",
+      "to": "uc16"
+    },
+    {
+      "type": "include",
+      "from": "uc10",
+      "to": "uc16"
+    },
+    {
+      "type": "include",
+      "from": "uc11",
+      "to": "uc16"
+    },
+    {
+      "type": "include",
+      "from": "uc17",
+      "to": "uc16"
+    },
+    {
+      "type": "extend",
+      "from": "uc12",
+      "to": "uc05",
+      "condition": "atendimento concluído"
+    }
+  ],
+  "presentation": {
+    "theme": "classic",
+    "actorStyle": "stick"
+  }
+}

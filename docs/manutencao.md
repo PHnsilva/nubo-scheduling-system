@@ -2,7 +2,7 @@
 
 ## Decisões
 
-- Preservar os modelos PlantUML, as imagens e os PDFs da entrega acadêmica. O Markdown é a fonte editável para revisão futura.
+- Preservar os modelos PlantUML, as imagens e os PDFs da entrega acadêmica. O caso de uso revisado tem fonte JSON do Nodiagranm e PNG próprios. O Markdown é a fonte editável da documentação.
 - Usar a especificação de requisitos para RF, RNF e RN; usar a documentação de projeto para US e UC e o arquivo de contratos para CO.
 - Tratar tecnologias, hospedagem e integrações como propostas até existir implementação.
 - Atualizar a imagem junto da fonte quando um diagrama for alterado. Revisar também os IDs na matriz de rastreabilidade.

@@ -61,7 +61,7 @@ Validar a responsabilidade do prestador. Se o início ainda não estiver registr
 
 | Campo | Descrição |
 | --- | --- |
-| Referências | UC10, US10 |
+| Referências | UC17, US10 |
 | Ator | Cliente |
 | Pré-condições | Cliente autenticado e dono da solicitação ABERTA ou COM_PROPOSTAS. Motivo informado. |
 | Pós-condições | Solicitação CANCELADA, propostas ainda enviadas CANCELADAS e histórico registrado. |

@@ -28,15 +28,21 @@ A proposta é um monólito modular com arquitetura hexagonal: interface web, API
 | Persistência | Spring Data JPA, Hibernate, PostgreSQL e Flyway |
 | Operação | Docker e Docker Compose para ambiente local; GitHub Actions e hospedagem são propostas |
 
-As vistas de [arquitetura](imagens/diagrama-de-arquitetura.png) e de [casos de uso](imagens/diagrama-de-caso-de-uso.png) apresentam a estrutura e os atores do modelo.
+As vistas de [arquitetura](imagens/diagrama-de-arquitetura.png) e de [casos de uso revisados](imagens/diagrama-de-caso-de-uso-revisado.png) apresentam a estrutura e os atores do modelo.
 
 ## Consultar e renderizar
 
-As imagens em [imagens/](imagens/) podem ser abertas diretamente. As fontes editáveis estão em [codigos/](codigos/). Com Java e o JAR versionado, a partir da raiz:
+As imagens em [imagens/](imagens/) podem ser abertas diretamente. As fontes editáveis estão em [codigos/](codigos/). O caso de uso revisado usa [Nodiagranm](https://github.com/PHnsilva/nodiagranm) e mantém a versão PlantUML anterior como registro. Com Java e o JAR versionado, a partir da raiz:
 
 ```powershell
 java -jar tools/plantuml.jar -charset UTF-8 -checkonly codigos
 java -jar tools/plantuml.jar -charset UTF-8 -tpng -o ../imagens codigos
+```
+
+Para regenerar o caso de uso revisado, instale o [Nodiagranm](https://github.com/PHnsilva/nodiagranm) conforme o guia do projeto. Com o comando disponível no PATH, execute
+
+```powershell
+nodiagranm.cmd codigos/diagrama-de-caso-de-uso.json -o imagens/diagrama-de-caso-de-uso-revisado.png
 ```
 
 Algumas notações podem exigir Graphviz. O exemplo Python em [Projeto PlantUML API](tools/Projeto%20PlantUML%20API/README.md) é material de apoio do professor e envia o código ao servidor configurado; a renderização local acima é a opção para modelos que não devem sair do computador.

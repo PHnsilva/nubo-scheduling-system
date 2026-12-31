@@ -10,7 +10,7 @@ A [especificação de requisitos](especificacao-requisitos.md) é a referência 
 | RF06: enviar proposta | UC07 / US07 | RN03, RN04, RN07, RN10; CO02 |
 | RF07: visualizar propostas recebidas | UC08 / US08 | RN04; comparação integra a seleção, sem contrato próprio |
 | RF08–RF09: selecionar proposta e gerar agendamento | UC08–UC09 / US08–US09 | RN05, RN06, RN07, RN10; CO03 |
-| RF10: cancelar solicitação ou agendamento | UC10 / US10 | RN08, RN15; CO04 e CO06. |
+| RF10: cancelar solicitação ou agendamento | UC10, UC17 / US10 | RN08, RN15; CO04 e CO06. |
 | RF11: concluir atendimento | UC11 / US11 | RN07, RN09, RN10; CO05 |
 | RF12: avaliar atendimento concluído | UC12 / US12 | RN09, RN17; CO07 |
 | RF13–RF14: histórico e notificações | UC16 e fluxos de UC04, UC07, UC08, UC10, UC11 | RN07, RN10; efeitos de CO01–CO05 |
@@ -29,6 +29,6 @@ A [especificação de requisitos](especificacao-requisitos.md) é a referência 
 
 ## Revisão visual pendente
 
-A sequência de seleção ainda traz UC07 no título, embora a tabela identifique a seleção como UC08. O diagrama de casos de uso associa UC09 ao prestador e o rótulo pode sugerir uma segunda confirmação. O diagrama de estados da solicitação não mostra o efeito de NAO_COMPARECEU. As regras acima orientam a leitura até a revisão das fontes e imagens. O Nodiagranm instalado não oferece notação UML de estados ou sequência. A atualização dessas imagens depende de orientação explícita sobre o renderizador alternativo.
+A sequência de seleção ainda traz UC07 no título, embora a tabela identifique a seleção como UC08. O diagrama revisado inclui a confirmação automática em UC08 e separa o cancelamento de solicitação em UC17. A versão PlantUML original foi preservada como registro. O diagrama de estados da solicitação não mostra o efeito de NAO_COMPARECEU. As regras acima orientam a leitura até a revisão das fontes e imagens. O Nodiagranm instalado não oferece notação UML de estados ou sequência. A atualização dessas imagens depende de orientação explícita sobre o renderizador alternativo.
 
 Os vínculos descrevem o modelo acadêmico. A plataforma e a verificação de suas regras em execução continuam fora desta entrega.

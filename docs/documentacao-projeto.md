@@ -49,7 +49,7 @@ Esta seção apresenta os atores, histórias de usuário, casos de uso, diagrama
 
 ### 2.2 Modelo de Casos de Uso e Histórias de Usuários
 
-O modelo de casos de uso está representado em `codigos/diagrama-de-caso-de-uso.puml` e renderizado em `imagens/diagrama-de-caso-de-uso.png`. Cada caso de uso possui um identificador próprio, utilizado como referência cruzada nos contratos de operação e demais modelos.
+O modelo revisado está em [Nodiagranm](../codigos/diagrama-de-caso-de-uso.json) e no [PNG](../imagens/diagrama-de-caso-de-uso-revisado.png). A versão PlantUML original permanece no índice como registro. Cada caso de uso possui um identificador próprio, utilizado como referência cruzada nos contratos de operação e demais modelos.
 
 #### Histórias de Usuário
 
@@ -84,13 +84,14 @@ O modelo de casos de uso está representado em `codigos/diagrama-de-caso-de-uso.
 | UC07 | Enviar proposta | Prestador | US07 |
 | UC08 | Selecionar proposta | Cliente | US08 |
 | UC09 | Confirmar agendamento automaticamente na seleção | Cliente, com notificação ao prestador | US09 |
-| UC10 | Cancelar agendamento ou solicitação | Cliente / Prestador | US10 |
+| UC10 | Cancelar agendamento | Cliente / Prestador | US10 |
 | UC11 | Concluir atendimento | Prestador | US11 |
 | UC12 | Avaliar atendimento | Cliente | US12 |
 | UC13 | Gerenciar categorias | Administrador | US13 |
 | UC14 | Gerenciar usuários | Administrador | US14 |
 | UC15 | Consultar relatórios | Administrador | US15 |
 | UC16 | Enviar notificação | Serviço de Notificação | US04, US07, US09, US10, US11 |
+| UC17 | Cancelar solicitação | Cliente | US10 |
 
 ### 2.3 Diagrama de Sequência do Sistema e Contrato de Operações
 
@@ -168,7 +169,7 @@ Validar a responsabilidade do prestador. Se o início ainda não estiver registr
 
 | Campo | Descrição |
 | --- | --- |
-| Referências | UC10, US10 |
+| Referências | UC17, US10 |
 | Ator | Cliente |
 | Pré-condições | Cliente autenticado e dono da solicitação ABERTA ou COM_PROPOSTAS. Motivo informado. |
 | Pós-condições | Solicitação CANCELADA, propostas ainda enviadas CANCELADAS e histórico registrado. |

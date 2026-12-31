@@ -1,11 +1,12 @@
 # Índice de diagramas
 
-Cada linha liga a fonte PlantUML à imagem da entrega acadêmica. Consulte a [rastreabilidade](rastreabilidade.md) para os pontos de revisão.
+O índice preserva os 23 diagramas da entrega acadêmica. O caso de uso tem também uma versão revisada em Nodiagranm. Consulte a [rastreabilidade](rastreabilidade.md) para os pontos de revisão.
 
 | Diagrama | Fonte | Imagem |
 | --- | --- | --- |
 | arquitetura | [PlantUML](../codigos/diagrama-de-arquitetura.puml) | [PNG](../imagens/diagrama-de-arquitetura.png) |
-| caso de uso | [PlantUML](../codigos/diagrama-de-caso-de-uso.puml) | [PNG](../imagens/diagrama-de-caso-de-uso.png) |
+| caso de uso revisado | [Nodiagranm](../codigos/diagrama-de-caso-de-uso.json) | [PNG](../imagens/diagrama-de-caso-de-uso-revisado.png) |
+| caso de uso original | [PlantUML](../codigos/diagrama-de-caso-de-uso.puml) | [PNG](../imagens/diagrama-de-caso-de-uso.png) |
 | classes | [PlantUML](../codigos/diagrama-de-classes.puml) | [PNG](../imagens/diagrama-de-classes.png) |
 | componentes | [PlantUML](../codigos/diagrama-de-componentes.puml) | [PNG](../imagens/diagrama-de-componentes.png) |
 | comunicacao enviar proposta | [PlantUML](../codigos/diagrama-de-comunicacao-enviar-proposta.puml) | [PNG](../imagens/diagrama-de-comunicacao-enviar-proposta.png) |
